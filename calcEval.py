@@ -5,6 +5,10 @@ safe_dict = {
     'cos': math.cos,
     'tan': math.tan,
     'pi': math.pi,
+	'sqrt': math.sqrt,
+	'log': math.log10,
+	'ln': math.log,
+	'e': math.e,
 }
 def factoral(n):
 	n=int(n)
@@ -17,20 +21,23 @@ def factoral(n):
 		print("error n cannot be negitave")
 
 def makelistofExpresions(inputString):
-    delimiters_pattern = r'([+-/*()])'
-    result = re.split(delimiters_pattern, inputString)
-    return list(filter(None, result))
+	delimiters_pattern = r'([+-/*()])'
+	result = re.split(delimiters_pattern, inputString)
+	return list(filter(None, result))
     
-def evalfactorals(inputlist):
+def evalComplexSymbols(inputlist):
 	for i in range(len(inputlist)):
 		if "!" in inputlist[i]:
 			factoralstr=inputlist[i].replace("!", "")
 			inputlist[i]=factoral(factoralstr)
+		elif "%" in inputlist[i]:
+			percentstr=inputlist[i].replace("%", "")
+			result = int(percentstr)/100
+			inputlist[i]=result
 	return inputlist
 	
 def evaluate(userInput):
-	#userInput = inputText_box.get("1.0", "end-1c")
 	userInput=userInput.replace("^","**")
-	userInput=evalfactorals(makelistofExpresions(userInput))
+	userInput=evalComplexSymbols(makelistofExpresions(userInput))
 	userInput=''.join(str(item) for item in userInput)
 	return(eval(userInput, globals=safe_dict))
